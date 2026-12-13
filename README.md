@@ -1,2 +1,9 @@
 # muse-workers
-Multi-Muse collaboration artifact repository
+
+多 Muse 协同产物仓。
+
+## 用途
+
+- 工一、工二等工人 Muse 的任务产物按任务编号目录存放，例如 `T-001/`、`T-002/`。
+- 主中控 hu 在此验收产物。
+- 本仓只放产物与说明，不放任何密码、密钥、令牌或证件信息；敏感信息走密封信封等专用通道，永不进仓。
