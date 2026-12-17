@@ -1,0 +1,56 @@
+2026-12-17 23:02:24 CST
+easytier-cli 2.6.4-8428a89d
+61b659eaedba658fa66fe47d17e1426cdd77e5d02fa15fed447bb4357c09dfd6  /home/hatch/workspace/easytier-worker2/easytier-linux-x86_64-v2.6.4.zip
+--- peer ---
+| ipv4             | hostname   | cost     | lat(ms) | loss | rx       | tx       | tunnel | NAT            | version        |
+|------------------|------------|----------|---------|------|----------|----------|--------|----------------|----------------|
+| 10.144.144.12/24 | worker2    | Local    | -       | -    | -        | -        | -      | Unknown        | 2.6.4-8428a89d |
+|                  | vps-shared | p2p      | 438.50  | 0.0% | 13.01 kB | 13.28 kB | tcp    | NoPat          | 2.6.4-8428a89d |
+| 10.144.144.1/24  | hu-sandbox | relay(2) | 997.00  | 0.0% | 0 B      | 0 B      |        | Unknown        | 2.6.4-8428a89d |
+| 10.144.144.2/24  | xc2        | relay(2) | 569.00  | 0.0% | 0 B      | 0 B      |        | Unknown        | 2.6.4-8428a89d |
+| 10.144.144.4/24  | ca-nodaroo | relay(2) | 771.00  | 0.0% | 0 B      | 0 B      |        | PortRestricted | 2.6.4-8428a89d |
+| 10.144.144.13/24 | worker3    | relay(2) | 996.00  | 0.0% | 0 B      | 0 B      |        | Unknown        | 2.6.4-8428a89d |
+| 10.144.144.14/24 | worker4    | relay(2) | 787.00  | 0.0% | 0 B      | 0 B      |        | Unknown        | 2.6.4-8428a89d |
+--- route ---
+| ipv4             | hostname   | proxy_cidrs | next_hop_ipv4 | next_hop_hostname | next_hop_lat | path_len | path_latency | next_hop_ipv4_lat_first | next_hop_hostname_lat_first | path_len_lat_first | path_latency_lat_first | version        |
+|------------------|------------|-------------|---------------|-------------------|--------------|----------|--------------|-------------------------|-----------------------------|--------------------|------------------------|----------------|
+| 10.144.144.12/24 | worker2    |             | -             | Local             | 0            | 0        | 0            | -                       | Local                       | 0                  | 0                      | 2.6.4-8428a89d |
+|                  | vps-shared |             | DIRECT        | DIRECT            | 438.497      | 1        | 543          | DIRECT                  | DIRECT                      | 1                  | 543                    | 2.6.4-8428a89d |
+| 10.144.144.1/24  | hu-sandbox |             |               | vps-shared        | 438.497      | 2        | 997          |                         | vps-shared                  | 2                  | 997                    | 2.6.4-8428a89d |
+| 10.144.144.2/24  | xc2        |             |               | vps-shared        | 438.497      | 2        | 569          |                         | vps-shared                  | 2                  | 569                    | 2.6.4-8428a89d |
+| 10.144.144.4/24  | ca-nodaroo |             |               | vps-shared        | 438.497      | 2        | 771          |                         | vps-shared                  | 2                  | 771                    | 2.6.4-8428a89d |
+| 10.144.144.13/24 | worker3    |             |               | vps-shared        | 438.497      | 2        | 996          |                         | vps-shared                  | 2                  | 996                    | 2.6.4-8428a89d |
+| 10.144.144.14/24 | worker4    |             |               | vps-shared        | 438.497      | 2        | 787          |                         | vps-shared                  | 2                  | 787                    | 2.6.4-8428a89d |
+--- node ---
+| Virtual IP     | 10.144.144.12/24        |
+|----------------|-------------------------|
+| Hostname       | worker2                 |
+| Proxy CIDRs    |                         |
+| Peer ID        | 1186714667              |
+| UDP Stun Type  | Unknown                 |
+| Interface IPv4 | 198.19.0.2              |
+| Interface IPv6 | fd8b:4f84:7d32:99::2    |
+| Listener 1     | tcp://0.0.0.0:11010     |
+| Listener 2     | tcp://[::]:11010        |
+| Listener 3     | udp://0.0.0.0:11010     |
+| Listener 4     | wg://0.0.0.0:11011      |
+| Listener 5     | udp://[::]:11010        |
+| Listener 6     | wg://[::]:11011         |
+| Listener 7     | ws://0.0.0.0:11011/     |
+| Listener 8     | ws://[::]:11011/        |
+| Listener 9     | wss://0.0.0.0:11012/    |
+| Listener 10    | wss://[::]:11012/       |
+| Listener 11    | faketcp://0.0.0.0:11013 |
+| Listener 12    | quic://0.0.0.0:11012    |
+--- systemd ---
+enabled
+active
+MainPID=2834
+NRestarts=1
+--- listen ---
+LISTEN 0      0            0.0.0.0:11080      0.0.0.0:*    users:(("easytier-core",pid=2842,fd=24))
+LISTEN 0      0          127.0.0.1:15888      0.0.0.0:*    users:(("easytier-core",pid=2842,fd=9)) 
+LISTEN 0      0          127.0.0.1:25211      0.0.0.0:*    users:(("python3",pid=2839,fd=3))       
+--- ip route ---
+default via 198.19.0.1 dev host0 
+198.19.0.0/30 dev host0 proto kernel scope link src 198.19.0.2 
